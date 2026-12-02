@@ -11,14 +11,14 @@ jobs:
     steps:
       - name: Ping Supabase Database
         run: |
-          HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+          HTTP_STATUS=$(curl -s -S -o /dev/null -w "%{http_code}" \
             -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
             -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}" \
-            "https://tvshnykpapajqgufsfgo.supabase.co/rest/v1/YOUR_TABLE_NAME?select=id&limit=1")
+            "https://tvshnykpapajqgufsfgo.supabase.co/rest/v1/keep_alive?select=id&limit=1")
           
-          echo "Response status: $HTTP_STATUS"
+          echo "HTTP Status: $HTTP_STATUS"
           
           if [ "$HTTP_STATUS" -ge 400 ] && [ "$HTTP_STATUS" -ne 404 ]; then
-            echo "Ping failed with status $HTTP_STATUS"
+            echo "Database ping failed with HTTP $HTTP_STATUS"
             exit 1
           fi
